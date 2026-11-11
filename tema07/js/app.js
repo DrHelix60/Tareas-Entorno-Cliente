@@ -376,11 +376,16 @@ pintarAlumnos();
 // Ejercicio 6 · Fechas y textos
 // ============================================================
 
-// TODO: diasHasta(fecha) devuelve cuántos días faltan desde hoy hasta fecha (negativo si ya pasó).
-//       Pon hoy a medianoche (hoy.setHours(0, 0, 0, 0)), resta las fechas, divide entre los milisegundos
-//       de un día y redondea con Math.round: con el cambio de hora, la resta no siempre da un número entero.
 function diasHasta(fecha) {
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
 
+  const fechaDestino = new Date(fecha);
+  fechaDestino.setHours(0, 0, 0, 0);
+
+  const msPorDia = 1000 * 60 * 60 * 24;
+  const diferenciaMs = fechaDestino.getTime() - hoy.getTime();
+  return Math.round(diferenciaMs / msPorDia);
 }
 
 function mostrarDias() {
@@ -396,24 +401,49 @@ function mostrarDias() {
   const [anio, mes, dia] = valor.split("-").map(Number);
   const fecha = new Date(anio, mes - 1, dia);
 
-  // TODO: con diasHasta(fecha), escribe en #salida6a «Faltan N días: será viernes, 25 de diciembre de 2026.»,
-  //       «Es hoy…» o «Fue hace N días…». El nombre de la fecha, con toLocaleDateString("es-ES", {…}).
+  const dias = diasHasta(fecha);
+  const opciones = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+  const fechaTexto = fecha.toLocaleDateString("es-ES", opciones);
+
+  let mensaje = "";
+  if (dias > 0) {
+    mensaje = `Faltan ${dias} días: será ${fechaTexto}.`;
+  } else if (dias === 0) {
+    mensaje = `Es hoy: ${fechaTexto}.`;
+  } else {
+    mensaje = `Fue hace ${Math.abs(dias)} días: fue ${fechaTexto}.`;
+  }
+
+  salida.textContent = mensaje;
+  console.log("Ejercicio 6: fecha →", mensaje);
 }
 
-// TODO: iniciales(nombreCompleto) devuelve las iniciales en mayúsculas: «lucía martín ortega» → «LMO».
-//       Encadena trim, split(" "), filter (para quitar las palabras vacías si hay espacios dobles),
-//       map (la primera letra de cada palabra, en mayúscula) y join("").
 function iniciales(nombreCompleto) {
-
+  return nombreCompleto
+    .trim()
+    .split(" ")
+    .filter((palabra) => palabra.length > 0)
+    .map((palabra) => palabra[0].toUpperCase())
+    .join("");
 }
 
-// TODO: crearUsuario(nombreCompleto) devuelve las iniciales en minúsculas y tres cifras al azar, de 000 a 999:
-//       «lmo042». Pista: Math.random, Math.floor y padStart(3, "0").
 function crearUsuario(nombreCompleto) {
-
+  const ini = iniciales(nombreCompleto).toLowerCase();
+  const numero = Math.floor(Math.random() * 1000).toString().padStart(3, "0");
+  return `${ini}${numero}`;
 }
 
 function mostrarIniciales() {
-  // TODO: lee #nombre6. Si está vacío, avisa en #salida6b.
-  // TODO: si no, escribe en #salida6b «Iniciales: LMO · usuario: lmo042».
+  const nombre = document.querySelector("#nombre6").value;
+  const salida = document.querySelector("#salida6b");
+
+  if (nombre.trim() === "") {
+    salida.textContent = "Escribe un nombre completo.";
+    return;
+  }
+
+  const ini = iniciales(nombre);
+  const user = crearUsuario(nombre);
+  salida.textContent = `Iniciales: ${ini} · usuario: ${user}`;
+  console.log("Ejercicio 6: iniciales y usuario →", ini, user);
 }
