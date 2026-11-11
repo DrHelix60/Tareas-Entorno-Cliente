@@ -1,5 +1,5 @@
 /*
-  Tarea 7 · DWEC · [Tu nombre y apellidos]
+  Tarea 7 · DWEC · Rafael Santiago De La Torre Jiménez
   Funciones, flechas y clases.
 
   Cómo usar esta plantilla:
@@ -38,12 +38,10 @@ function pintarLista(selector, textos) {
 // Ejercicio 1 · Precio final
 // ============================================================
 
-// TODO: calcularPrecio(base, iva, descuento) devuelve el precio final con return. No lee ni pinta nada.
-//       iva vale 21 por defecto y descuento, 0 por defecto (parámetros por defecto).
-//       Primero se resta el descuento (un tanto por ciento de la base) y después se suma el IVA.
-//       Comprueba en la consola: calcularPrecio(100) tiene que dar 121.
-function calcularPrecio(base, iva, descuento) {
-
+function calcularPrecio(base, iva = 21, descuento = 0) {
+  const baseConDescuento = base - (base * (descuento / 100));
+  const total = baseConDescuento + (baseConDescuento * (iva / 100));
+  return total;
 }
 
 // Ya está hecha: 74.8 → "74.80 €"
@@ -52,12 +50,44 @@ function formatearEuros(cantidad) {
 }
 
 function mostrarPrecio() {
-  // TODO: lee #base, #iva y #descuento (value). El IVA conviértelo con Number().
-  // TODO: si la base está vacía o es negativa, error en #error1 (quítale "d-none") y no sigas.
-  // TODO: si el descuento está vacío, llama a calcularPrecio(base, iva), sin el tercer argumento, para que se
-  //       use el valor por defecto. Si no, comprueba que está entre 0 y 100 y pásaselo.
-  // TODO: oculta el error y pinta el desglose en #salida1 con pintarLista():
-  //       «Precio sin IVA: …», «Descuento: … %», «IVA: … %» y «Precio final: …» (con formatearEuros).
+  const baseInput = document.querySelector("#base").value.trim();
+  const iva = Number(document.querySelector("#iva").value);
+  const descuentoInput = document.querySelector("#descuento").value.trim();
+  const errorEl = document.querySelector("#error1");
+
+  const base = Number(baseInput);
+
+  if (baseInput === "" || Number.isNaN(base) || base < 0) {
+    errorEl.classList.remove("d-none");
+    return;
+  }
+
+  let final;
+  let textoDescuento = "Descuento: 0 %";
+
+  if (descuentoInput === "") {
+    final = calcularPrecio(base, iva);
+  } else {
+    const descuento = Number(descuentoInput);
+    if (Number.isNaN(descuento) || descuento < 0 || descuento > 100) {
+      errorEl.classList.remove("d-none");
+      return;
+    }
+    final = calcularPrecio(base, iva, descuento);
+    textoDescuento = `Descuento: ${descuento} %`;
+  }
+
+  errorEl.classList.add("d-none");
+
+  const desglose = [
+    `Precio sin IVA: ${formatearEuros(base)}`,
+    textoDescuento,
+    `IVA: ${iva} %`,
+    `Precio final: ${formatearEuros(final)}`
+  ];
+
+  pintarLista("#salida1", desglose);
+  console.log("Ejercicio 1: precio final →", final);
 }
 
 
