@@ -49,3 +49,5 @@ Al pasar un callback de `function` tradicional a función flecha (`arrow functio
 
 ## Uso de IA
 
+Para la realización de esta práctica he utilizado **Qwen3.7-Plus** como guía y como base para las explicaciones y la reflexión técnica.
+
