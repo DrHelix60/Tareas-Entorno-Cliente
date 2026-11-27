@@ -6,6 +6,12 @@
 console.log("app.js cargado");
 
 const form = document.querySelector("#inscripcion");
+const email = document.querySelector("#email");
+const email2 = document.querySelector("#email2");
+const nivel = document.querySelector("#nivel");
+const valorNivel = document.querySelector("#valorNivel");
+const comentarios = document.querySelector("#comentarios");
+const contador = document.querySelector("#contador");
 
 
 // ============================================================
@@ -74,12 +80,31 @@ function mensajeDe(campo) {
 
 
 // ============================================================
+// Ejercicio 5 · Comprobar que los dos correos coinciden
+// ============================================================
+
+function comprobarCorreos() {
+  if (email2.value !== "" && email2.value !== email.value) {
+    email2.setCustomValidity("Los dos correos no coinciden.");
+    mostrarError(email2, mensajeDe(email2));
+  } else {
+    email2.setCustomValidity("");
+    if (email2.checkValidity()) {
+      quitarError(email2);
+    }
+  }
+}
+
+
+// ============================================================
 // Ejercicio 4 · La validación al enviar
 // ============================================================
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   console.log("Validando el formulario antes de enviar...");
+
+  comprobarCorreos();
 
   const campos = e.target.querySelectorAll("input, select, textarea");
   let primerError = null;
@@ -110,19 +135,44 @@ form.addEventListener("submit", (e) => {
 // Ejercicio 5 · Eventos de los campos
 // ============================================================
 
-// TODO: el contador de la textarea: con el evento "input" de #comentarios, escribe en #contador
-//       cuántos caracteres lleva (value.length).
+// Contador de caracteres de la textarea en directo
+comentarios.addEventListener("input", () => {
+  contador.textContent = comentarios.value.length;
+});
 
-// TODO: el nivel: con el evento "input" de #nivel, escribe su valor en #valorNivel.
+// Valor del control range en su <output>
+nivel.addEventListener("input", () => {
+  valorNivel.textContent = nivel.value;
+});
 
-// TODO: comprobarCorreos(): si #email2 no está vacío y no coincide con #email, ponle un error propio con
-//       setCustomValidity("Los dos correos no coinciden."); si coincide, quítaselo con setCustomValidity("").
-//       Llámala en el evento "input" de los dos correos y también al empezar la validación del submit.
+// Comprobar los dos correos al escribir en cualquiera de ellos
+email.addEventListener("input", () => {
+  comprobarCorreos();
+});
 
-// TODO: que el error desaparezca en cuanto se corrige: a cada campo, un "input" que llame a quitarError()
-//       si campo.checkValidity() ya es true.
+email2.addEventListener("input", () => {
+  comprobarCorreos();
+});
 
-// TODO: con el evento "reset" del formulario, quita los errores y vuelve a poner el contador a 0 y el nivel a 5.
+// Quitar el error de cualquier campo en cuanto pasa a ser válido
+form.querySelectorAll("input, select, textarea").forEach((campo) => {
+  campo.addEventListener("input", () => {
+    if (campo.checkValidity()) {
+      quitarError(campo);
+    }
+  });
+});
+
+// Al pulsar Borrar (reset), limpiar errores y restaurar contador y nivel
+form.addEventListener("reset", () => {
+  console.log("Formulario reiniciado con reset");
+  email2.setCustomValidity("");
+  form.querySelectorAll("input, select, textarea").forEach((campo) => {
+    quitarError(campo);
+  });
+  contador.textContent = "0";
+  valorNivel.textContent = "5";
+});
 
 
 // ============================================================
