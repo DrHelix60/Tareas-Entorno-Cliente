@@ -12,6 +12,9 @@ const nivel = document.querySelector("#nivel");
 const valorNivel = document.querySelector("#valorNivel");
 const comentarios = document.querySelector("#comentarios");
 const contador = document.querySelector("#contador");
+const btnResumen = document.querySelector("#verResumen");
+const avisoResumen = document.querySelector("#avisoResumen");
+const listaResumen = document.querySelector("#resumen");
 
 
 // ============================================================
@@ -163,7 +166,7 @@ form.querySelectorAll("input, select, textarea").forEach((campo) => {
   });
 });
 
-// Al pulsar Borrar (reset), limpiar errores y restaurar contador y nivel
+// Al pulsar Borrar (reset), limpiar errores y restaurar contador, nivel y resumen
 form.addEventListener("reset", () => {
   console.log("Formulario reiniciado con reset");
   email2.setCustomValidity("");
@@ -172,6 +175,8 @@ form.addEventListener("reset", () => {
   });
   contador.textContent = "0";
   valorNivel.textContent = "5";
+  avisoResumen.textContent = "";
+  listaResumen.textContent = "";
 });
 
 
@@ -179,8 +184,29 @@ form.addEventListener("reset", () => {
 // Ejercicio 6 · Resumen con FormData
 // ============================================================
 
-// TODO: con el evento "click" de #verResumen:
-//       · const datos = new FormData(form);
-//       · recórrelo con for (const [campo, valor] of datos) y pinta un <li class="list-group-item"> por par
-//         en #resumen (createElement y textContent; si el valor está vacío, «(vacío)»);
-//       · escribe en #avisoResumen cuántos datos hay y por qué falta «Repite el correo».
+btnResumen.addEventListener("click", () => {
+  const datos = new FormData(form);
+  listaResumen.textContent = "";
+
+  let total = 0;
+
+  for (const [campo, valor] of datos) {
+    const item = document.createElement("li");
+    item.className = "list-group-item d-flex justify-content-between gap-2 px-0";
+
+    const etiqueta = document.createElement("strong");
+    etiqueta.textContent = campo;
+
+    const contenido = document.createElement("span");
+    contenido.className = "text-end";
+    contenido.textContent = valor === "" ? "(vacío)" : valor;
+
+    item.appendChild(etiqueta);
+    item.appendChild(contenido);
+    listaResumen.appendChild(item);
+    total++;
+  }
+
+  avisoResumen.textContent = `${total} datos. «Repite el correo» no sale porque no tiene name, y las condiciones solo salen si están marcadas.`;
+  console.log("Resumen generado con FormData. Total de datos:", total);
+});
