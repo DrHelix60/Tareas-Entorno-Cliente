@@ -53,12 +53,12 @@
                 <div class="row">
                   <div class="col-12 col-md-6 mb-3">
                     <label for="email" class="form-label">Correo electrónico *</label>
-                    <input type="email" id="email" name="email" class="form-control" autocomplete="email">
+                    <input type="email" id="email" name="email" class="form-control" autocomplete="email" required>
                     <div class="invalid-feedback"></div>
                   </div>
                   <div class="col-12 col-md-6 mb-3">
                     <label for="email2" class="form-label">Repite el correo *</label>
-                    <input type="email" id="email2" class="form-control" autocomplete="email">
+                    <input type="email" id="email2" class="form-control" autocomplete="email" required>
                     <div class="invalid-feedback"></div>
                   </div>
                 </div>
@@ -66,12 +66,15 @@
                 <div class="row">
                   <div class="col-12 col-md-6 mb-3">
                     <label for="telefono" class="form-label">Teléfono (opcional)</label>
-                    <input type="tel" id="telefono" name="telefono" class="form-control" autocomplete="tel">
+                    <input type="tel" id="telefono" name="telefono" class="form-control" autocomplete="tel"
+                           pattern="[0-9]{9}" title="Introduce 9 cifras sin espacios ni guiones.">
                     <div class="invalid-feedback"></div>
                   </div>
                   <div class="col-12 col-md-6 mb-3">
                     <label for="nacimiento" class="form-label">Fecha de nacimiento *</label>
-                    <input type="date" id="nacimiento" name="nacimiento" class="form-control" autocomplete="bday">
+                    <input type="date" id="nacimiento" name="nacimiento" class="form-control" autocomplete="bday"
+                           required min="1940-01-01" max="2010-12-31"
+                           title="La fecha de nacimiento debe estar entre 1940 y 2010.">
                     <div class="invalid-feedback"></div>
                   </div>
                 </div>
@@ -82,7 +85,7 @@
 
                 <div class="mb-3">
                   <label for="modalidad" class="form-label">Modalidad *</label>
-                  <select id="modalidad" name="modalidad" class="form-select">
+                  <select id="modalidad" name="modalidad" class="form-select" required>
                     <option value="">Elige una modalidad...</option>
                     <option value="presencial">Presencial, en el salón de actos</option>
                     <option value="online">Online, por streaming</option>
@@ -93,15 +96,15 @@
                 <div class="mb-3">
                   <span class="form-label d-block">Taller de la tarde *</span>
                   <div class="form-check">
-                    <input type="radio" id="tallerHtml" name="taller" value="html" class="form-check-input">
+                    <input type="radio" id="tallerHtml" name="taller" value="html" class="form-check-input" required>
                     <label for="tallerHtml" class="form-check-label">HTML accesible</label>
                   </div>
                   <div class="form-check">
-                    <input type="radio" id="tallerJs" name="taller" value="javascript" class="form-check-input">
+                    <input type="radio" id="tallerJs" name="taller" value="javascript" class="form-check-input" required>
                     <label for="tallerJs" class="form-check-label">JavaScript moderno</label>
                   </div>
                   <div class="form-check">
-                    <input type="radio" id="tallerBootstrap" name="taller" value="bootstrap" class="form-check-input">
+                    <input type="radio" id="tallerBootstrap" name="taller" value="bootstrap" class="form-check-input" required>
                     <label for="tallerBootstrap" class="form-check-label">Bootstrap a fondo</label>
                   </div>
                   <div class="invalid-feedback"></div>
@@ -117,13 +120,13 @@
 
                 <div class="mb-3">
                   <label for="comentarios" class="form-label">¿Algo que debamos saber?</label>
-                  <textarea id="comentarios" name="comentarios" class="form-control" rows="3"></textarea>
+                  <textarea id="comentarios" name="comentarios" class="form-control" rows="3" maxlength="200"></textarea>
                   <div class="form-text"><span id="contador">0</span> de 200 caracteres</div>
                   <div class="invalid-feedback"></div>
                 </div>
 
                 <div class="mb-3 form-check">
-                  <input type="checkbox" id="condiciones" name="condiciones" value="si" class="form-check-input">
+                  <input type="checkbox" id="condiciones" name="condiciones" value="si" class="form-check-input" required>
                   <label for="condiciones" class="form-check-label">Acepto las condiciones de las jornadas *</label>
                   <div class="invalid-feedback"></div>
                 </div>
