@@ -1,18 +1,8 @@
 # Tarea 9 · Laboratorio de eventos
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** Rafael Santiago De La Torre Jiménez · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
-> **Plantilla de la tarea 9.** Cómo usarla:
->
-> 1. Copia esta carpeta en tu repositorio de DWEC y cámbiale el nombre a `tema09`.
-> 2. `index.html` ya está maquetado: una card por ejercicio. No cambies los `id` ni el `onclick` del primer botón.
-> 3. `js/app.js` trae hechas las funciones que pintan (`anotar1()`, `anotar3()`, `actualizarTotal()`…), `guardarCookie()` y la expresión del DNI como modelo. El resto, con `TODO`.
-> 4. Los eventos, con `addEventListener`. Flechas en los callbacks y, dentro de ellos, `e.target` o `e.currentTarget` en vez de `this`. Nada de `alert()`.
-> 5. Ábrela siempre con Live Server: con doble clic (`file://`) las cookies del ejercicio 6 no se guardan.
-> 6. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
-> 7. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
-
-[Una o dos líneas: qué hay en esta carpeta y cómo se ve. Por ejemplo: abrir la carpeta en VS Code, pulsar **Go Live** y probarla con la consola abierta (F12).]
+Esta carpeta contiene el laboratorio de eventos del tema 9 (`index.html` y `js/app.js`). Para probarla correctamente, abre la carpeta en VS Code, pulsa **Go Live** (Live Server) y mantén abierta la consola (F12) para ver los registros; con `file://` el navegador no guarda las cookies del ejercicio 6.
 
 ## Capturas
 
@@ -20,40 +10,42 @@
 
 <img src="capturas/a-pagina.png" alt="La página recién cargada con mi nombre en la navbar" width="600">
 
-[Qué se ve nada más cargar: tu nombre, las seis cards y el ejercicio 6 sin preferencias guardadas.]
+Se muestra la página recién cargada con mi nombre en la navbar, las seis cards maquetadas con Bootstrap y el ejercicio 6 sin preferencias guardadas (`(vacío)`).
 
 ### b) Ejercicios 1 y 2: formas de enganchar un evento y teclado
 
 <img src="capturas/b-ej1-ej2.png" alt="El registro de los cuatro botones y las teclas pulsadas" width="600">
 
-[El registro después de pulsar los cuatro botones (y «Solo una vez» dos veces) y una tecla con Mayús. ¿Por qué con `.onclick` sale una línea y con `addEventListener` dos? ¿Qué diferencia hay entre `e.key` y `e.code`? ¿Qué hace `preventDefault()` en la casilla de las cifras?]
+Con `.onclick` solo sale la segunda línea porque asignar la propiedad sobrescribe el manejador anterior, mientras que `addEventListener` acumula los dos. Al pulsar una tecla con Mayús se ve la diferencia entre `e.key` (el carácter generado, en mayúscula) y `e.code` (la tecla física), y en la casilla de cifras `e.preventDefault()` cancela la escritura de cualquier carácter que no sea un dígito sin bloquear teclas especiales ni atajos con `Ctrl`.
 
 ### c) Ejercicios 3 y 4: captura, burbujeo y delegación
 
 <img src="capturas/c-ej3-ej4.png" alt="El orden de los manejadores al pulsar en interior y la lista de ideas" width="600">
 
-[Un clic en «interior» con la captura y «Parar en medio» activados, y la lista con alguna idea nueva tachada. Explica el orden de las líneas, la diferencia entre `target` y `currentTarget`, y por qué las ideas nuevas responden sin haberles puesto ningún manejador.]
+Al pulsar en `interior` con ambos interruptores activos, el evento baja primero en captura (`exterior` -> `medio` -> `interior`) y sube después en burbujeo (`interior` -> `medio`), deteniéndose ahí por `e.stopPropagation()`. En cada línea, `e.target` es siempre `interior` (donde se hizo clic) y `e.currentTarget` cambia según la caja que escucha; en el ejercicio 4, las ideas nuevas funcionan igual sin añadirles manejadores porque el `click` burbujea hasta el único listener de `#ideas`.
 
 ### d) Ejercicio 5: expresiones regulares
 
 <img src="capturas/d-ej5-regex.png" alt="Los cinco campos comprobados y el texto con los teléfonos ocultos" width="600">
 
-[Los cinco campos, con al menos dos correctos y dos incorrectos, y el texto con los teléfonos ocultos. Por qué falla cada uno de los incorrectos, para qué sirven `^` y `$`, y qué pasa si quitas la `g` al ocultar los teléfonos.]
+Se ven campos válidos (`dni`, `cp`, `telefono`, `correo`) e inválidos (`matricula` con vocales o formato erróneo). Los anclajes `^` y `$` obligan a que coincida todo el texto de principio a fin, y al quitar la bandera `g` en `replace()` y `match()` solo se detecta y oculta el primer teléfono del texto en lugar de todos.
 
 ### e) Ejercicio 6: preferencias en cookies
 
 <img src="capturas/e-ej6-cookies.png" alt="La página en tema oscuro con el saludo leído de las cookies" width="600">
 
-[Después de guardar tu nombre con el tema oscuro y recargar la página. Qué hay en `document.cookie`, qué significa cada atributo de las cookies que guardas y cómo se borran.]
+Tras guardar el nombre y el tema oscuro y recargar la página, la interfaz mantiene el tema y muestra `document.cookie` con `nombre` (codificado con `encodeURIComponent`) y `tema`. Cada cookie lleva `max-age` (duración de 30 días en segundos), `path=/` (válida en todo el sitio) y `SameSite=Lax`, y para borrarlas se vuelven a escribir vacías con `max-age=0` y el mismo `path`.
 
 ## Reflexión
 
-[De 5 a 8 líneas: ¿qué tiene que ver el burbujeo con la delegación y qué ganas con ella? ¿Por qué comprobar un formato con una expresión regular en el navegador no basta? ¿Qué guardarías en una cookie y qué no guardarías nunca?]
+El burbujeo hace posible la delegación de eventos: como los clics e `input` suben desde el elemento pulsado hasta sus padres, basta un único `addEventListener` en el contenedor para gestionar elementos existentes y futuros, ahorrando memoria y código. Sin embargo, validar formatos con expresiones regulares en el navegador solo mejora la experiencia de usuario y nunca basta por sí solo, porque cualquiera puede desactivar JavaScript o enviar peticiones manipuladas al servidor, que siempre debe revalidar. En una cookie guardaría preferencias ligeras no sensibles como el idioma o el tema, y nunca guardaría contraseñas, datos personales sensibles ni tokens sin protección adecuada del servidor.
 
 ## Fuentes
 
-- [Título de la página](https://enlace-a-la-fuente)
+- [MDN Web Docs - Introducción a los eventos](https://developer.mozilla.org/es/docs/Learn_web_development/Core/Scripting/Events)
+- [MDN Web Docs - Expresiones regulares](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Regular_expressions)
+- [MDN Web Docs - Document.cookie](https://developer.mozilla.org/es/docs/Web/API/Document/cookie)
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+He usado Qwen3.7-Plus como guía y como base para las explicaciones.
