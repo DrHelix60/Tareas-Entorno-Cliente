@@ -1,16 +1,8 @@
 # Tarea 10 · Cafetería con patrones
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** Rafael Santiago De La Torre Jiménez · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
-> **Plantilla de la tarea 10.** Cómo usarla:
->
-> 1. Copia esta carpeta en tu repositorio de DWEC y cámbiale el nombre a `tema10`.
-> 2. Casi todo viene hecho. Tu trabajo está donde pone `TODO`: en `index.html` y en los cuatro archivos de `js/`.
-> 3. Ábrela siempre con Live Server: con doble clic (`file://`) el navegador no carga los módulos.
-> 4. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
-> 5. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
-
-[Una o dos líneas: qué hay en esta carpeta y cómo se prueba.]
+Esta carpeta contiene la aplicación de la cafetería organizada con módulos ES y patrones de diseño (Factoría, Decorador, Singleton y Observador) en arquitectura MVC. Para probarla, abre la carpeta en VS Code, pulsa **Go Live** (Live Server) y abre la consola del navegador (F12); con `file://` los módulos ES no cargan.
 
 ## Capturas
 
@@ -18,20 +10,20 @@
 
 <img src="capturas/a-modulos.png" alt="La cafetería con mi nombre y la consola con el error de crearBebida" width="600">
 
-[La página con tu nombre y la consola (F12) después de escribir `crearBebida("cafe")`. ¿Qué error sale y por qué, si la función existe en `bebidas.js`?]
+Se muestra la página con mi nombre y la consola después de ejecutar `crearBebida("cafe")`. Sale un `ReferenceError: crearBebida is not defined` porque al cargar `app.js` con `type="module"` todo lo importado y declarado en los módulos tiene ámbito de módulo y no se expone en el ámbito global (`window`), por lo que la consola no puede acceder directamente a `crearBebida`.
 
 ### b) Ejercicio 2: mi bebida y mi extra
 
 <img src="capturas/b-especial.png" alt="La carta con mi bebida especial y mi extra, y un pedido con ellas" width="600">
 
-[La carta y un pedido con tu bebida especial, una de ellas con tu extra. ¿Cuánto cuesta tu bebida y por qué? ¿Cuánto cuesta con tu extra?]
+Se ve la carta con la bebida `Especial Rafael` y el extra `Canela`, junto con un pedido que incluye ambos. Mi bebida cuesta `1,60 €` porque parte de `1,00 €` más `0,10 €` por cada una de las 6 letras de mi primer nombre (`Rafael`), y al añadir el extra de canela (`+0,30 €`) mediante el decorador `conCanela()` pasa a costar `1,90 €`.
 
 ### c) Ejercicio 3: el pedido avisa
 
 <img src="capturas/c-firma.png" alt="El pedido después de quitar una bebida, con mi firma y el registro" width="600">
 
-[El pedido después de quitar una bebida con su ×. ¿Qué observadores se han enterado y qué ha cambiado cada uno?]
+Tras quitar una bebida pulsando su botón `×`, el modelo llama a `notificar()` y se enteran automáticamente los cuatro observadores suscritos: `pintarPedido()` actualiza la lista de líneas y el total, `pintarContador()` actualiza la insignia de bebidas, `anotar()` añade una nueva línea arriba del registro de avisos y `firmar()` actualiza el pie del pedido con `Te atiende Rafael · ...`.
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+He usado Qwen3.7-Plus como guía y como base para las explicaciones.
